@@ -12,12 +12,15 @@
     "release:major": "npm version major -m \"chore(release): v%s\""
   },
   "dependencies": {
-    "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^5.4.11"
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.3"
   },
-  "description": "Marc Itable QA portfolio (React + Vite)"
+  "description": "Marc Itable QA portfolio (React + Vite)",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
 }
