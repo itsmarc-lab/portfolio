@@ -28,7 +28,7 @@ npm install
 npm run dev
 ```
 
-Then open <http://localhost:5173>.
+Then open <http://localhost:xxxx>.
 
 | Script | What it does |
 |---|---|
