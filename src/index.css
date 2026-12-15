@@ -270,11 +270,14 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .mb-addr { font-size: clamp(15px, 3.6vw, 19px); font-weight: 700; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }   /* long addresses wrap instead of overflowing */
 .mb-addr:hover { color: var(--accent); text-decoration: underline; }
 
-/* Footer */
+/* Footer (the version line and the buttons are styled just below) */
 footer.site { padding: 28px 0 40px; color: var(--muted); font-size: 14px; text-align: center; line-height: 1.9; }
-.linkbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; background: none; border: 0; color: var(--accent); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.linkbtn svg { width: 18px; height: 18px; fill: currentColor; }
-.footlinks { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; }   /* "Report a bug" + warning icon, side by side */
+/* Footer actions: stacked and centered. Privacy notice chip on top, "Report a bug" button below it. */
+.footacts { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 16px; }
+.bugbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 20px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 700; }   /* soft accent button */
+.bugbtn:hover { background: var(--accent); color: var(--accent-ink); }                                                                                                           /* fills with the accent color on hover */
+.bugbtn svg { width: 18px; height: 18px; fill: currentColor; }
+.ver { margin: 14px 0 0; font-size: 12px; letter-spacing: .04em; color: var(--muted); }                                                                                             /* "v1.0.0" under the buttons */
 
 /* Data privacy notice: a simple warning chip (icon + label) and its dialog */
 .warnbtn { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--warn); font-size: 13px; font-weight: 700; }

@@ -1,5 +1,5 @@
 /* =====================================================================
-   BugReport.jsx: "Report a bug on this site": a link in the footer that opens a small form.
+   BugReport.jsx: "Report a bug on this site": a button in the footer that opens a small form.
    Visitors give a short title and a description (optionally their email).
    The date, time and time zone are stamped automatically when they press send.
    - Direct mode: with DATA.bugEndpoint set, the report goes straight to your Formspree inbox.
@@ -90,9 +90,9 @@ export default function BugReport({ email, endpoint, accessKey }) {
 
   return (
     <>
-      {/* The footer link that opens the dialog */}
-      <button className="linkbtn" onClick={show}>
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={BUG_ICON} /></svg>Report a bug on this site
+      {/* The footer button that opens the dialog */}
+      <button className="bugbtn" aria-haspopup="dialog" onClick={show}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={BUG_ICON} /></svg>Report a bug
       </button>
 
       {/* Dark backdrop (click it to close) + the dialog itself */}
