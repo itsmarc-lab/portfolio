@@ -1,0 +1,427 @@
+/* =====================================================================
+   index.css: all styles for the site, organised in numbered sections.
+
+     1  Design tokens (colors) + dark mode
+     2  Base styles (reset, text, links, focus, screen-reader helpers)
+     3  Header: logo, links, status pill, icon buttons, hamburger
+     4  Layout helpers: sections, scroll-in animation, grids, cards, buttons
+     5  Page sections: hero, stats, toolbox, tech tiles, process, samples, timeline
+     6  Contact area, forms, footer
+     7  Floating UI: back-to-top, chat, pop-up dialogs, accessibility panel
+     8  Accent palettes (teal, indigo, emerald)
+     9  Accessibility modes (high contrast, readable font, underline links, reduce motion)
+    10  Loading skeleton (shown before the app starts)
+
+   Tip: colors only ever come from the variables in section 1, so changing
+   --accent there re-themes the whole site.
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. DESIGN TOKENS: every color is a variable. Light is the default;
+      dark applies when the system is dark OR the theme button sets
+      data-theme="dark" on <html>.
+   ===================================================================== */
+:root {
+  --bg: #f8fafc;            /* page background (cool slate white) */
+  --surface: #ffffff;       /* cards, panels, header pills */
+  --text: #0f172a;          /* main text */
+  --muted: #475569;         /* secondary text */
+  --line: #e2e8f0;          /* borders and dividers */
+  --accent: #c2410c;        /* ORANGE for text and buttons (5:1 contrast on white = WCAG AA) */
+  --accent-bright: #f97316; /* brighter orange for decoration only (photo ring, timeline line) */
+  --accent-ink: #ffffff;    /* text color used ON the accent (button labels) */
+  --accent-soft: #fff7ed;   /* very light accent tint (highlights, pills) */
+  --bad: #b42318;           /* errors, FAIL, red status dot */
+  --good: #067647;          /* success, PASS, green status dot */
+  --warn: #b45309;          /* warning icon (amber, 5:1 contrast on white) */
+  box-sizing: border-box;
+  /* keep content clear of phone notches and system bars */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* Dark values, used in two cases: (a) the visitor's system is dark and they have not chosen light,
+   (b) they chose dark with the theme button. Case (a) also covers the first paint before JavaScript runs. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0b1120; --surface: #111a2e; --text: #f1f5f9; --muted: #94a3b8; --line: #1e293b; --accent: #fb923c; --accent-bright: #fb923c; --accent-ink: #1a0a00; --accent-soft: #2a1a10; --bad: #f97066; --good: #47cd89; --warn: #fbbf24; }
+}
+:root[data-theme="dark"]  { --bg: #0b1120; --surface: #111a2e; --text: #f1f5f9; --muted: #94a3b8; --line: #1e293b; --accent: #fb923c; --accent-bright: #fb923c; --accent-ink: #1a0a00; --accent-soft: #2a1a10; --bad: #f97066; --good: #47cd89; --warn: #fbbf24; }
+/* Light is repeated so choosing "light" wins even when the system is dark. */
+:root[data-theme="light"] { --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #475569; --line: #e2e8f0; --accent: #c2410c; --accent-bright: #f97316; --accent-ink: #ffffff; --accent-soft: #fff7ed; --bad: #b42318; --good: #067647; --warn: #b45309; }
+
+
+/* =====================================================================
+   2. BASE STYLES
+   ===================================================================== */
+* { box-sizing: border-box; }                      /* padding never makes boxes wider than their width */
+html {
+  scroll-behavior: smooth;                         /* anchor links and arrows glide instead of jumping */
+  scroll-padding-top: calc(68px + env(safe-area-inset-top, 0px));   /* sections stop below the sticky header */
+}
+body {
+  margin: 0;
+  background: var(--bg); color: var(--text);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;   /* system fonts: no download, fast */
+}
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }   /* "code" look for tags and dates */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }                       /* centered content column */
+a { color: var(--accent); }
+button, input, textarea { font: inherit; }          /* form controls use the page font */
+button { cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }   /* every disabled button looks the same */
+
+/* ACCESSIBILITY: clear keyboard focus ring on everything interactive */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+/* ACCESSIBILITY: "Skip to content" link, only visible when focused with the keyboard */
+.skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--accent-ink); padding: 10px 16px; border-radius: 8px; z-index: 100; }
+.skip:focus { left: 12px; }
+/* ACCESSIBILITY: ".sr" = visually hidden but still read by screen readers */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+
+/* =====================================================================
+   3. HEADER: sticky top bar
+   ===================================================================== */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; gap: 8px; min-height: 60px; max-width: 1180px; }   /* wider than the page so 8 links fit */
+
+/* Logo: name on top, small "Quality Assurance" underneath. margin-right:auto pushes everything else right. */
+.logo { display: flex; flex-direction: column; line-height: 1.15; white-space: nowrap; margin-right: auto; color: var(--text); text-decoration: none; }
+.logo b { font-size: 15px; font-weight: 800; }
+.logo small { font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+
+/* Section links (desktop) */
+.links { display: flex; gap: 4px; }
+.links a { color: var(--muted); text-decoration: none; white-space: nowrap; padding: 10px 9px; border-radius: 8px; font-size: 14px; }
+.links a:hover, .links a[aria-current="true"] { color: var(--text); background: var(--accent-soft); }   /* hovered or current section */
+
+/* Availability pill: colored dot + text */
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); white-space: nowrap; }
+.status .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--good); }
+.st-available .dot { background: var(--good); animation: pulse 2s infinite; }   /* green + gentle pulse */
+.st-parttime .dot { background: #f59e0b; }                                       /* orange */
+.st-unavailable .dot { background: var(--bad); }                                 /* red */
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 55%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+/* On phones only the dot shows; the text stays for screen readers */
+@media (max-width: 639px) { .status .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .status { padding: 6px 8px; } }
+
+/* Square icon buttons (accessibility, theme, hamburger, close) */
+.iconbtn { min-width: 44px; min-height: 44px; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 10px; display: inline-grid; place-items: center; }
+.iconbtn svg { width: 24px; height: 24px; fill: currentColor; }
+.burger { display: none !important; }              /* hamburger only appears on small screens (below) */
+@keyframes icoin { from { transform: rotate(-90deg) scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
+.burger svg, .modebtn svg { animation: icoin .3s ease; }   /* icons spin in when they swap */
+
+/* Under 1100px the links collapse into a dropdown opened by the hamburger */
+@media (max-width: 1100px) {
+  .burger { display: inline-grid !important; }
+  .links {
+    /* hidden state: invisible, nudged up, not clickable (visibility also removes it from keyboard/screen readers) */
+    display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 100%;
+    visibility: hidden; opacity: 0; transform: translateY(-10px); pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+    background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 20px 16px; box-shadow: 0 12px 24px rgba(0, 0, 0, .12);
+  }
+  .links.open { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s; }
+  .links a { padding: 14px 12px; font-size: 17px; min-height: 44px; }   /* big tap targets */
+}
+
+
+/* =====================================================================
+   4. LAYOUT HELPERS: sections, animation, grids, cards, buttons
+   ===================================================================== */
+section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+h2 { display: flex; align-items: center; gap: 12px; font-size: clamp(24px, 4vw, 30px); margin: 0 0 6px; letter-spacing: -.01em; }
+.sub { color: var(--muted); margin: 0 0 28px; }                       /* line under each section heading */
+.eyebrow { color: var(--accent); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+.h-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }   /* heading icon badge */
+.h-ic svg { width: 24px; height: 24px; fill: currentColor; }
+
+/* Scroll-in animation: .reveal starts hidden and low; the useReveal hook adds .in when visible. */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.reveal.in .stagger > * { animation: rise .6s ease backwards; }        /* children appear one after another. "backwards" (not "both"): once finished no animation stays active, otherwise dialogs opened inside a card would be positioned relative to that card instead of the screen */
+.stagger > *:nth-child(2) { animation-delay: .08s; }
+.stagger > *:nth-child(3) { animation-delay: .16s; }
+.stagger > *:nth-child(4) { animation-delay: .24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Down arrow at the bottom of every section */
+.next { display: grid; place-items: center; width: 44px; height: 44px; margin: 36px auto 0; border-radius: 50%; border: 1px solid var(--line); color: var(--accent); background: var(--surface); text-decoration: none; }
+.next:hover { background: var(--accent-soft); }
+.next svg { width: 28px; height: 28px; fill: currentColor; animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
+
+/* Grids: "auto-fit" makes columns wrap by themselves, so no media queries are needed */
+.grid { display: grid; gap: 16px; }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+
+/* Cards */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.card p { margin: 6px 0; color: var(--muted); font-size: 15px; }
+.res { color: var(--good) !important; font-weight: 600; }               /* green "result" line in work cards */
+
+/* Chips (small rounded tags) */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 13px; background: var(--bg); }
+
+/* Buttons. .btn = secondary look, .btn.p = primary (accent), .sm = smaller, .soc = with social icon */
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }   /* a row of buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; border: 1px solid var(--line); color: var(--text); background: var(--surface); }
+.btn.p { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.sm { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+.btn.soc { gap: 8px; }
+.soc svg { width: 20px; height: 20px; flex: none; }
+
+
+/* =====================================================================
+   5. PAGE SECTIONS
+   ===================================================================== */
+/* ---- Hero: photo on the right on wide screens, on top on phones ---- */
+.hero { padding: 64px 0 56px; }
+.hero .wrap { display: flex; gap: 40px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.hero-text { flex: 1 1 340px; }
+.hero h1 { font-size: clamp(32px, 6vw, 54px); line-height: 1.1; margin: 10px 0 16px; letter-spacing: -.02em; }
+.hero p { max-width: 600px; color: var(--muted); font-size: 18px; }
+.avatar { order: 2; position: relative; width: 200px; height: 200px; flex: none; margin: 0 auto; }   /* order:2 = after the text */
+.avatar .circle { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--accent-bright); overflow: hidden; background: var(--accent-soft); display: grid; place-items: center; font-size: 56px; font-weight: 800; color: var(--accent); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }              /* crop to fill the circle */
+@media (max-width: 700px) {
+  .hero .wrap { flex-direction: column; align-items: stretch; }
+  .avatar { order: -1; width: 160px; height: 160px; }                      /* photo moves on top and gets smaller */
+  .hero-text { flex: 0 1 auto; }
+}
+
+/* ---- At a glance: stat cards ---- */
+.stat b { display: block; font-size: 26px; line-height: 1.25; letter-spacing: -.02em; color: var(--accent); }
+.stat > span { color: var(--muted); font-size: 14px; }                    /* ">" so it does not shrink the number's inner spans */
+
+/* ---- Languages & tools tiles ---- */
+.tiles { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
+.tile { display: flex; align-items: center; gap: 14px; }
+.tile-ic { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font: 800 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tile-ic svg { width: 24px; height: 24px; fill: currentColor; }
+.tile b { display: block; }
+.tile .d { color: var(--muted); font-size: 14px; }
+.lvl { font-style: normal; font-size: 11px; font-weight: 700; margin-left: 8px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); vertical-align: middle; }   /* level pill */
+.lvl.solid { border-color: var(--accent); color: var(--accent); }
+.legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend .lvl { margin: 0; }
+.cnote { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+.cnote + .cnote { margin-top: 6px; }
+
+/* ---- How I test: numbered steps (the number is drawn by CSS) ---- */
+.steps { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { display: flex; gap: 16px; align-items: flex-start; }
+.steps li::before { counter-increment: s; content: counter(s); flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 800; }
+.steps h3 { margin: 0; font-size: 17px; }
+.steps p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+
+/* ---- Samples: bug report card and test table ---- */
+.bug dl { display: grid; grid-template-columns: 110px 1fr; gap: 8px 14px; margin: 14px 0 0; font-size: 15px; }
+.bug dt { color: var(--muted); }
+.bug dd { margin: 0; }
+.sev { color: var(--bad); font-weight: 800; }
+.scroll { overflow-x: auto; }                                              /* table scrolls sideways instead of breaking the layout */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+td:nth-child(2) { white-space: normal; min-width: 170px; }                 /* the test name may wrap */
+td:first-child, td:last-child, th:first-child, th:last-child { white-space: nowrap; }   /* ID and result never wrap */
+.tag { display: inline-block; white-space: nowrap; line-height: 1.4; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }   /* PASS / FAIL pill */
+.pass { color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); }
+.fail { color: var(--bad);  background: color-mix(in srgb, var(--bad) 14%, transparent); }
+.idle { color: var(--muted); background: var(--bg); }
+@media (max-width: 480px) { th, td { padding: 8px 6px; font-size: 13px; } td:nth-child(2) { min-width: 0; } .bug dl { grid-template-columns: 1fr; } }
+
+/* ---- Experience timeline and education ---- */
+.tl { border-left: 2px solid var(--accent-bright); margin: 0 0 0 6px; padding: 0 0 0 22px; display: grid; gap: 26px; list-style: none; }
+.tl h3 { margin: 0; font-size: 17px; }
+.tl ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+.when { display: inline-block; margin: 4px 0 2px; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 700; }   /* date pill */
+.edu { margin-top: 32px; }
+
+
+/* =====================================================================
+   6. CONTACT AREA, FORMS, FOOTER
+   ===================================================================== */
+/* Form fields (text, email, message) share one look */
+label.f { display: block; font-weight: 600; margin-bottom: 4px; }
+input[type=text], input[type=email], textarea { display: block; width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); margin-bottom: 14px; }
+textarea { resize: vertical; max-width: 100%; min-height: 110px; }       /* can grow taller, never wider than its card */
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--bad); }   /* red border on a field with an error */
+.card p.err, .dlg p.err { color: var(--bad); font-size: 13px; font-weight: 600; margin: -6px 0 12px; }   /* red error message */
+.alt { margin: 12px 0 0; font-size: 13px; color: var(--muted); }         /* small helper text */
+
+/* "Other ways to send" collapsed area under the contact form */
+.alts { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.alts summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--text); }
+.webmail { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+/* Email address block in the right contact card */
+.mailbox { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--accent-soft); margin: 8px 0 4px; }
+.mb-ic { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
+.mb-ic svg { width: 24px; height: 24px; fill: currentColor; }
+.mb-lbl { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mb-addr { font-size: clamp(15px, 3.6vw, 19px); font-weight: 700; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }   /* long addresses wrap instead of overflowing */
+.mb-addr:hover { color: var(--accent); text-decoration: underline; }
+
+/* Footer */
+footer.site { padding: 28px 0 40px; color: var(--muted); font-size: 14px; text-align: center; line-height: 1.9; }
+.linkbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; background: none; border: 0; color: var(--accent); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.linkbtn svg { width: 18px; height: 18px; fill: currentColor; }
+.footlinks { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; }   /* "Report a bug" + warning icon, side by side */
+
+/* Data privacy notice: a simple warning chip (icon + label) and its dialog */
+.warnbtn { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--warn); font-size: 13px; font-weight: 700; }
+.warnbtn:hover { background: var(--accent-soft); }
+.warnbtn svg { width: 18px; height: 18px; fill: currentColor; }
+.noterow { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; margin-top: 12px; }   /* "* Required" note + chip; wraps on narrow screens */
+.noterow .alt { margin: 0; }
+
+
+/* =====================================================================
+   7. FLOATING UI: back-to-top, chat, dialogs, accessibility panel
+   ===================================================================== */
+/* Back to top: sits above the chat button; fades in after scrolling */
+.totop { position: fixed; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s, transform .25s; z-index: 40; }
+.totop.show { opacity: 1; transform: none; pointer-events: auto; }
+.totop svg { width: 24px; height: 24px; fill: currentColor; }
+
+/* Chat: round button + panel */
+.fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); z-index: 45; }
+.fab svg { width: 26px; height: 26px; fill: currentColor; }
+.chat { position: fixed; right: 16px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: min(92vw, 360px); height: min(70vh, 480px); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 14px 40px rgba(0, 0, 0, .28); z-index: 45; overflow: hidden;
+  visibility: hidden; opacity: 0; transform: translateY(12px); transition: opacity .22s, transform .22s, visibility 0s linear .22s; }   /* hidden state: can fade out too */
+.chat.open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.chat-h { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 10px 14px; border-bottom: 1px solid var(--line); font-weight: 800; }
+.chat-h small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+.msgs { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 88%; padding: 8px 12px; border-radius: 14px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; animation: msgin .28s ease; }   /* new messages slide in */
+.msg.bot { background: var(--accent-soft); align-self: flex-start; }
+.msg.me { background: var(--accent); color: var(--accent-ink); align-self: flex-end; }
+.msg.typing { display: flex; gap: 5px; align-items: center; padding: 12px 14px; }                 /* three bouncing dots */
+.msg.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: dotb 1s ease-in-out infinite; }
+.msg.typing i:nth-child(2) { animation-delay: .15s; }
+.msg.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes msgin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes dotb { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+.sugg { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 8px; }                          /* quick-question buttons */
+.sugg button { border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 999px; padding: 6px 12px; font-size: 12px; }
+.chat-f { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); }
+.chat-f input { margin: 0; flex: 1; }
+.chat-f .iconbtn { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* Dialogs (promo pop-up and bug report): dark backdrop + centered box */
+.modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; overscroll-behavior: contain;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));   /* keeps the box off notches and home bars */ background: rgba(8, 10, 16, .55); visibility: hidden; opacity: 0; transition: opacity .25s, visibility 0s linear .25s; }
+.modal.open { visibility: visible; opacity: 1; transition-delay: 0s; }
+.dlg { position: relative; width: min(100%, 460px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain;   /* tall dialogs scroll inside the box; dvh = the visible height on phones */ background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 18px; padding: 28px 24px 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); transform: translateY(18px) scale(.97); transition: transform .3s ease; }
+.dlg.sm { width: min(100%, 420px); }                                       /* bug report dialog is a bit smaller */
+.modal.open .dlg { transform: none; }
+.dlg .x { position: absolute; top: 10px; right: 10px; }                    /* close button in the corner */
+.dlg h2 { display: block; font-size: 24px; margin: 8px 0 10px; padding-right: 44px; }
+.dlg p { color: var(--muted); margin: 0 0 16px; }
+.dlg.wide { width: min(100%, 520px); }                                      /* the privacy notice is a little wider */
+.dlg h3 { margin: 16px 0 4px; font-size: 16px; }
+.dlg ul.plain { margin: 0 0 12px; padding-left: 20px; color: var(--muted); }                       /* bullet lists inside dialogs */
+.dlg ul.plain li { margin-bottom: 6px; }
+.dlg dl { margin: 0 0 12px; }                                                                       /* "term: explanation" list */
+.dlg dt { font-weight: 700; margin-top: 10px; }
+.dlg dd { margin: 2px 0 0; color: var(--muted); }
+.dlg .alertbox { padding: 12px 14px; border-radius: 10px; border-left: 4px solid var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--text); }   /* the short warning */
+.dlg .fine { font-size: 13px; }
+.badge.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent); }
+.badge svg { width: 14px; height: 14px; fill: currentColor; vertical-align: -2px; margin-right: 6px; }
+.badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+
+/* Accessibility panel (drops down from the header) */
+.a11y { position: absolute; right: 12px; top: calc(100% + 8px); width: min(92vw, 340px); max-height: calc(100vh - 100px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, .2); z-index: 60;
+  visibility: hidden; opacity: 0; transform: translateY(-10px) scale(.97); transform-origin: top right; pointer-events: none; transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s; }
+.a11y.open { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s; }
+.a11y-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.a11y-title { margin: 0; font-weight: 800; font-size: 18px; }
+.a11y-lbl { margin: 16px 0 4px; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.opt { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; margin: 6px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); text-align: left; }   /* a setting row/button */
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.sw { width: 40px; height: 22px; border-radius: 999px; background: var(--line); position: relative; flex: none; }   /* toggle switch track */
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); transition: transform .2s; }   /* toggle knob */
+.opt[aria-pressed="true"] .sw { background: var(--accent); }
+.opt[aria-pressed="true"] .sw::after { transform: translateX(18px); }
+.seg { display: flex; gap: 8px; }                                          /* a row of choices (size, mode, swatches) */
+.seg .opt { justify-content: center; margin: 6px 0; }
+.swatch { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--line); padding: 0; }
+.swatch[aria-pressed="true"] { border-color: var(--text); box-shadow: 0 0 0 2px var(--surface) inset; }
+
+/* Smooth color fade when switching light/dark. Only after first paint (html.ready) so the page does not flash on load. */
+html.ready body, html.ready header.top, html.ready .card, html.ready .chip, html.ready .opt, html.ready .btn, html.ready .iconbtn, html.ready .tile-ic, html.ready input, html.ready textarea { transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+
+
+/* =====================================================================
+   8. ACCENT PALETTES: picked in the accessibility panel (orange is the base above).
+      Each has a light and a dark version so text stays readable (WCAG AA).
+   ===================================================================== */
+:root[data-theme="light"][data-accent="teal"]    { --accent: #0f766e; --accent-bright: #14b8a6; --accent-ink: #fff;    --accent-soft: #f0fdfa; }
+:root[data-theme="dark"][data-accent="teal"]     { --accent: #2dd4bf; --accent-bright: #2dd4bf; --accent-ink: #042f2e; --accent-soft: #0d2a2a; }
+:root[data-theme="light"][data-accent="indigo"]  { --accent: #4f46e5; --accent-bright: #6366f1; --accent-ink: #fff;    --accent-soft: #eef2ff; }
+:root[data-theme="dark"][data-accent="indigo"]   { --accent: #818cf8; --accent-bright: #818cf8; --accent-ink: #1e1b4b; --accent-soft: #1c1f3d; }
+:root[data-theme="light"][data-accent="emerald"] { --accent: #047857; --accent-bright: #10b981; --accent-ink: #fff;    --accent-soft: #ecfdf5; }
+:root[data-theme="dark"][data-accent="emerald"]  { --accent: #34d399; --accent-bright: #34d399; --accent-ink: #022c22; --accent-soft: #0c2a22; }
+
+
+/* =====================================================================
+   9. ACCESSIBILITY MODES: switched by data- attributes that App.jsx sets on <html>
+   ===================================================================== */
+/* High contrast: pure black/white, strong borders, very dark or very bright accent */
+:root[data-contrast="high"][data-theme="light"] { --bg: #fff; --surface: #fff; --text: #000; --muted: #1a1a1a; --line: #000; --accent: #003c8f; --accent-bright: #003c8f; --accent-ink: #fff; --accent-soft: #e6efff; }
+:root[data-contrast="high"][data-theme="dark"]  { --bg: #000; --surface: #000; --text: #fff; --muted: #f2f2f2; --line: #fff; --accent: #ffd400; --accent-bright: #ffd400; --accent-ink: #000; --accent-soft: #1a1a00; }
+[data-contrast="high"] .card, [data-contrast="high"] .btn, [data-contrast="high"] .chip { border-width: 2px; }
+/* Readable font: wide, open letterforms with extra spacing (helps dyslexia and low vision) */
+html[data-font="readable"] body { font-family: Verdana, Tahoma, "Trebuchet MS", sans-serif; letter-spacing: .03em; word-spacing: .12em; line-height: 1.9; }
+html[data-font="readable"] .mono { font-family: inherit; }
+/* Underline every link so links never rely on color alone */
+html[data-links="underline"] a { text-decoration: underline !important; text-underline-offset: 3px; }
+/* Reduce motion: same effect as the system setting, but selectable in the panel */
+html[data-motion="reduce"] { scroll-behavior: auto; }
+html[data-motion="reduce"] .reveal { opacity: 1; transform: none; }
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+/* =====================================================================
+   10. LOADING SKELETON: markup lives in index.html; shown instantly, replaced when the app starts
+   ===================================================================== */
+.skel { max-width: 980px; margin: 0 auto; padding: 20px; }
+.sk { display: block; border-radius: 10px; background: linear-gradient(90deg, var(--line) 25%, var(--surface) 50%, var(--line) 75%); background-size: 200% 100%; animation: shim 1.3s linear infinite; }   /* moving shimmer */
+@keyframes shim { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.sk-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; }
+.sk-hero { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.sk-txt { flex: 1 1 320px; display: grid; gap: 14px; }
+.sk-line { height: 14px; width: 100%; }
+.sk-h1 { height: 40px; width: 90%; }
+.w30 { width: 30%; } .w40 { width: 40%; } .w70 { width: 70%; } .w80 { width: 80%; }
+.sk-btns { display: flex; gap: 12px; }
+.sk-btn { width: 130px; height: 44px; }
+.sk-circle { width: 200px; height: 200px; border-radius: 50%; flex: none; margin: 0 auto; }
+.sk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; margin-top: 48px; }
+.sk-card { height: 110px; border-radius: 14px; }
+.sk-msg { margin-top: 28px; text-align: center; color: var(--muted); font-size: 14px; }                 /* "still loading" note */
+@media (max-width: 700px) { .sk-hero { flex-direction: column; } .sk-circle { order: -1; } }
+
+/* =====================================================================
+   11. DIALOGS ON PHONES + PAGE LOCK
+   ===================================================================== */
+html.modal-open { overflow: hidden; }                    /* while a dialog is open, the page behind it does not scroll (set by useDialog.js) */
+@media (max-width: 480px) {
+  .dlg { padding: 22px 16px 18px; border-radius: 16px; }
+  .dlg h2 { font-size: 20px; }
+  .dlg .cta .btn, .dlg > .btn { flex: 1 1 100%; width: 100%; }   /* full-width buttons are easier to tap */
+}

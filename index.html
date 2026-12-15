@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marc Itable · Portfolio</title>
+<!-- Short description shown by search engines and link previews -->
+<meta name="description" content="Marc Itable, a quality assurance tester focused on mobile and web apps for e-commerce. Test planning, bug reports, audits and business analysis.">
+<meta name="theme-color" content="#c2410c">
+<meta name="claude:search" content="A single-page portfolio for a manual software tester specializing in mobile app testing for e-commerce. Selectable accent colors, accessibility settings panel, AI-assisted testing, languages and tools, availability status, an Ask my portfolio chat, social links, profile photo circle, hamburger menu, skills, work highlights, testing process, sample bug report, experience and an email contact form. Dark and light themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- SECURITY: only send the site name (not the full page address) when a visitor follows an outside link -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Browser tab icon: an orange circle with "MI" (inline SVG, no extra file needed) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c2410c'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EMI%3C/text%3E%3C/svg%3E">
+<script src="/loading.js"></script>
+
+<!-- Load the stylesheet straight from the HTML (not from JavaScript) so the page is styled from the very first paint -->
+<link rel="stylesheet" href="/src/index.css">
+<!-- Critical rules inline: hide the screen-reader-only text and skip link until styled (colors come only from the stylesheet, so light/dark mode works) -->
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.skip{position:absolute;left:-999px;top:8px}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- LOADING SKELETON: visible immediately; React replaces it once the page is ready -->
+<div id="root">
+  <div class="skel" role="status" aria-live="polite">
+    <span class="sr">Loading portfolio…</span>
+    <div class="sk-head"><i class="sk sk-line w30"></i><i class="sk sk-line w30"></i></div>
+    <div class="sk-hero">
+      <div class="sk-txt"><i class="sk sk-line w40"></i><i class="sk sk-h1"></i><i class="sk sk-h1 w70"></i><i class="sk sk-line"></i><i class="sk sk-line w80"></i><div class="sk-btns"><i class="sk sk-btn"></i><i class="sk sk-btn"></i></div></div>
+      <i class="sk sk-circle"></i>
+    </div>
+    <div class="sk-cards"><i class="sk sk-card"></i><i class="sk sk-card"></i><i class="sk sk-card"></i><i class="sk sk-card"></i></div>
+    <p id="skel-msg" class="sk-msg" hidden>Still loading. Your connection may be slow, but the page has not crashed. Please wait a moment or reload.</p>
+  </div>
+</div>
+<noscript><p style="text-align:center;padding:24px">This portfolio needs JavaScript to run.</p></noscript>
+
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

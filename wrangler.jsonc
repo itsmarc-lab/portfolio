@@ -1,0 +1,8 @@
+{
+  // Tells Cloudflare which folder to publish. "name" must match your project name in the Cloudflare dashboard.
+  "name": "marc-itable-portfolio",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": "./dist"
+  }
+}
