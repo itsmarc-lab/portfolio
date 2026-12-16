@@ -20,7 +20,7 @@ export default function Contact() {
   };
 
   return (
-    <Sec ic="mail" id="contact" title="Let’s squash bugs before your users find them." sub="Got a release to protect or a team that needs a sharp-eyed tester? Tell me about it and let’s make your next launch your smoothest one.">
+    <Sec ic="mail" id="contact" title="Let’s hunt down bugs before your users find them." sub="Got a release to protect or a team that needs a sharp-eyed tester? Tell me about it and let’s make your next launch your smoothest one.">
       <div className="grid g2 stagger">
         {/* Left: the form */}
         <div className="card">

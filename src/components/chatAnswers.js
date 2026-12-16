@@ -39,7 +39,10 @@ export function localAnswer(question) {
 
   // 3) Questions about me (answers are built from data.js, so they stay in sync automatically)
   const years = DATA.stats[0] ? DATA.stats[0][0] : "";
-  if (has(/avail|hire|hiring|open to|part-?time|freelance|rate|price/)) return STATUS[DATA.status] + ". Everything is negotiable. Email " + DATA.email + " and we can talk about your plan.";
+  if (has(/avail|hire|hiring|open to|part-?time|freelance|rate|price/)) {
+    if (DATA.status === "unavailable") return STATUS[DATA.status] + " right now, but you can email " + DATA.email + " and I’ll get back to you when my schedule opens up.";
+    return STATUS[DATA.status] + ". Everything is negotiable. Email " + DATA.email + " and we can talk about your plan.";
+  }
   if (has(/\bai\b|chatgpt|gpt|gemini|llm|artificial/)) return "Yes. I use AI to brainstorm test scenarios, draft test cases, find edge cases and polish bug reports, and I verify every result myself.";
   if (has(/educat|school|degree|college|univers|graduat|bsit/)) return DATA.education.map(e => e.degree + ", " + e.school + " (" + e.year + ")").join("; ") + ".";
   if (has(/tool|\bapps?\b|postman|figma|browserstack|monday|google|microsoft/)) return "Apps I use: " + DATA.apps.map(a => a[0]).join(", ") + ".";

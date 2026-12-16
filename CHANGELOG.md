@@ -4,7 +4,25 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the version numbers follow
 [Semantic Versioning](https://semver.org/): MAJOR.MINOR.PATCH.
 
-## [1.1.0] - 2026-12-16
+## [1.2.0] - 2026-12-16
+
+### Added
+- React listed as a Familiar language (used for personal projects).
+- Sample artifact: short suggestion/enhancement (description, suggestion, acceptance criteria, impact).
+- Status strip (colored pill and loading bar) at the bottom of the bug and enhancement samples; it moves by itself through Scoping, Move to Dev, Dev In Progress, Waiting for QA, QA In Progress, Ready for Deployment, Approved for Deployment and Deployed, one color per status, with a delay between steps.
+- Test run animation: queued, running (spinner and highlighted row), pop-in PASS/FAIL, progress bar and a summary.
+- Experience timeline: the vertical line draws itself from the oldest job up to the current one, lighting each dot.
+- End-of-page pop-up now shows the current work status at the top-left and uses different text for Available, Part-time and Not available.
+
+### Changed
+- Sample artifacts are shown one per line on every screen size.
+- Footer "Report a bug" button and privacy chip are smaller and more compact.
+- Sample bug report is now Critical, on Staging · iOS, with OS version and app build number.
+- Contact heading reworded ("Let's hunt down bugs before your users find them.").
+- Chat availability answer follows the current work status.
+
+
+## [1.1.0] - 2026-12-15
 
 ### Added
 - Website version (for example v1.1.0) shown at the bottom of the footer, always matching package.json.

@@ -119,7 +119,7 @@ export default function BugReport({ email, endpoint, accessKey }) {
           ) : (
             // The form
             <>
-              <p>Even testers ship bugs. Tell me what went wrong and I’ll squash it.</p>
+              <p>Even testers ship bugs. Tell me what went wrong and I’ll track it down.</p>
               <label className="f" htmlFor="bg-t">What’s the bug, in one line? <span aria-hidden="true">*</span></label>
               <input id="bg-t" type="text" maxLength={100} required aria-required="true" aria-invalid={touched && !okT} aria-describedby="bg-te" placeholder="e.g. The menu button doesn’t open on my phone" value={f.title} onChange={e => setF({ ...f, title: e.target.value })} />
               {touched && !okT && <p className="err" id="bg-te" role="alert">Give your bug a short title so I can find it.</p>}

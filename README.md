@@ -2,9 +2,9 @@
 
 # Marc Itable · QA Portfolio
 
-[![Version](https://img.shields.io/github/package-json/v/itsmarc-lab/portfolio?label=version&color=c2410c)](CHANGELOG.md)
-[![React](https://img.shields.io/github/package-json/dependency-version/itsmarc-lab/portfolio/react?label=React&logo=react&logoColor=white&color=087ea4)](https://react.dev)
-[![Vite](https://img.shields.io/github/package-json/dependency-version/itsmarc-lab/portfolio/dev/vite?label=Vite&logo=vite&logoColor=white&color=646cff)](https://vite.dev)
+[![Version](https://img.shields.io/badge/version-1.1.0-c2410c)](CHANGELOG.md)
+[![React](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)](https://vite.dev)
 [![Node](https://img.shields.io/badge/node-%E2%89%A5%2020.19-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 
 A fast, accessible, single-page portfolio for a Quality Assurance tester, built with React and Vite.
@@ -28,14 +28,14 @@ npm install
 npm run dev
 ```
 
-Then open <http://localhost:xxxx>.
+Then open `http://localhost:xxxx` (the exact address is shown in your terminal).
 
 | Script | What it does |
 |---|---|
 | `npm run dev` | Start the development server |
 | `npm run build` | Create the production build in `dist/` |
 | `npm run preview` | Preview the production build locally |
-| `npm run release:patch` / `release:minor` / `release:major` | Bump the version, commit and tag |
+| `npm run release:patch` / `release:minor` / `release:major` | Bump the version (also updates the README badges), commit and tag |
 
 ## Project structure
 

@@ -156,6 +156,7 @@ h2 { display: flex; align-items: center; gap: 12px; font-size: clamp(24px, 4vw, 
 .grid { display: grid; gap: 16px; }
 .g4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
 .g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.g1 { grid-template-columns: 1fr; }                                       /* one card per line */
 .g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 
 /* Cards */
@@ -222,9 +223,9 @@ h2 { display: flex; align-items: center; gap: 12px; font-size: clamp(24px, 4vw, 
 .steps p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
 
 /* ---- Samples: bug report card and test table ---- */
-.bug dl { display: grid; grid-template-columns: 110px 1fr; gap: 8px 14px; margin: 14px 0 0; font-size: 15px; }
-.bug dt { color: var(--muted); }
-.bug dd { margin: 0; }
+.kv { display: grid; grid-template-columns: 130px 1fr; gap: 8px 14px; margin: 14px 0 0; font-size: 15px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
 .sev { color: var(--bad); font-weight: 800; }
 .scroll { overflow-x: auto; }                                              /* table scrolls sideways instead of breaking the layout */
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -236,10 +237,15 @@ td:first-child, td:last-child, th:first-child, th:last-child { white-space: nowr
 .pass { color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); }
 .fail { color: var(--bad);  background: color-mix(in srgb, var(--bad) 14%, transparent); }
 .idle { color: var(--muted); background: var(--bg); }
-@media (max-width: 480px) { th, td { padding: 8px 6px; font-size: 13px; } td:nth-child(2) { min-width: 0; } .bug dl { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { th, td { padding: 8px 6px; font-size: 13px; } td:nth-child(2) { min-width: 0; } .kv { grid-template-columns: 1fr; gap: 2px; } .kv dd { margin-bottom: 8px; } }
 
 /* ---- Experience timeline and education ---- */
-.tl { border-left: 2px solid var(--accent-bright); margin: 0 0 0 6px; padding: 0 0 0 22px; display: grid; gap: 26px; list-style: none; }
+.tl { position: relative; margin: 0 0 0 6px; padding: 0 0 0 22px; display: grid; gap: 26px; list-style: none; }
+.tl::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--accent-bright); transform: scaleY(0); transform-origin: bottom; transition: transform calc(var(--n, 3) * .75s) ease-in-out; }   /* the vertical line, drawn from the oldest job (bottom) up to the current one (top) */
+.reveal.in .tl::before { transform: scaleY(1); }
+.tl > li { position: relative; }
+.tl > li::before { content: ""; position: absolute; left: -28px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-bright); box-shadow: 0 0 0 4px var(--bg); transform: scale(0); transition: transform .4s ease var(--d, 0s); }   /* a dot per job, lit when the line reaches it */
+.reveal.in .tl > li::before { transform: scale(1); }
 .tl h3 { margin: 0; font-size: 17px; }
 .tl ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
 .when { display: inline-block; margin: 4px 0 2px; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 700; }   /* date pill */
@@ -273,10 +279,12 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 /* Footer (the version line and the buttons are styled just below) */
 footer.site { padding: 28px 0 40px; color: var(--muted); font-size: 14px; text-align: center; line-height: 1.9; }
 /* Footer actions: stacked and centered. Privacy notice chip on top, "Report a bug" button below it. */
-.footacts { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 16px; }
-.bugbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 20px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 700; }   /* soft accent button */
+.footacts { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 12px; }
+.bugbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; }   /* soft accent button */
 .bugbtn:hover { background: var(--accent); color: var(--accent-ink); }                                                                                                           /* fills with the accent color on hover */
-.bugbtn svg { width: 18px; height: 18px; fill: currentColor; }
+.bugbtn svg { width: 14px; height: 14px; fill: currentColor; }
+.footacts .warnbtn { min-height: 34px; padding: 4px 14px; font-size: 12px; gap: 6px; }          /* the footer privacy chip matches the compact bug button */
+.footacts .warnbtn svg { width: 14px; height: 14px; }
 .ver { margin: 14px 0 0; font-size: 12px; letter-spacing: .04em; color: var(--muted); }                                                                                             /* "v1.0.0" under the buttons */
 
 /* Data privacy notice: a simple warning chip (icon + label) and its dialog */
@@ -428,3 +436,40 @@ html.modal-open { overflow: hidden; }                    /* while a dialog is op
   .dlg h2 { font-size: 20px; }
   .dlg .cta .btn, .dlg > .btn { flex: 1 1 100%; width: 100%; }   /* full-width buttons are easier to tap */
 }
+
+
+/* =====================================================================
+   12. SAMPLE ARTIFACTS, ANIMATIONS, STATUS-AWARE POP-UP
+   ===================================================================== */
+.pill { display: inline-block; padding: 1px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-size: 13px; font-weight: 700; }
+.ac { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }   /* acceptance criteria list */
+.ac li { margin-bottom: 6px; }
+
+/* Test run: progress bar, row states, spinner, pop-in results */
+.bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 12px 0; }
+.bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent-bright); transition: width .5s ease; }
+.bar i.colored { background: var(--c, var(--accent-bright)); transition: width .6s ease, background-color .6s ease; }
+.tag.queued { color: var(--muted); background: var(--bg); }
+.tag.running { color: var(--accent); background: var(--accent-soft); }
+.tag.running::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; vertical-align: -1px; animation: spin .7s linear infinite; }   /* spinner */
+.tag.pass, .tag.fail { animation: pop .4s ease; }                       /* result pops in */
+tr.running td { background: var(--accent-soft); }                       /* highlights the row being tested */
+.summary { margin: 12px 0 0; font-weight: 700; color: var(--text) !important; animation: rise .4s ease; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+
+/* Status strip at the bottom of the bug and enhancement samples: label + colored pill + colored loading bar (--c is the status color) */
+.status-bar { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.sb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.sb-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.sb-label small { font-size: 12px; font-weight: 500; }
+.now-pill { padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #fff; background: var(--c); transition: background-color .5s ease; }
+.status-bar .bar { margin: 10px 0 0; }
+
+/* Pop-up: status chip at the top-left (the close button stays top-right) and a badge colored by status */
+.dlg-top { display: flex; justify-content: flex-start; align-items: center; min-height: 44px; margin: -8px 0 4px; padding-right: 52px; }
+.dlg .status .t { position: static; width: auto; height: auto; overflow: visible; clip: auto; }   /* always show the status text inside the pop-up, even on phones */
+.dlg[data-status="available"] .badge   { color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); }
+.dlg[data-status="parttime"] .badge    { color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent); }
+.dlg[data-status="unavailable"] .badge { color: var(--bad);  background: color-mix(in srgb, var(--bad) 14%, transparent); }
+.dlg ul.details { margin-top: 0; }

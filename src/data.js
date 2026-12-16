@@ -24,10 +24,33 @@ export const DATA = {
   chatEndpoint: "",                    // "Ask my portfolio" AI: leave empty to use built-in answers, or set to "/api/chat" after you deploy the serverless function (see README)
 
   // ---------- Pop-up shown once when a visitor reaches the bottom of the page ----------
+  // The pop-up picks the block that matches `status` above, so its tone always fits your availability.
+  // badge = small label, title = headline, text = message, details = short bullet list, cta = main button, subject = email subject.
   promo: {
-    badge: "Open for projects part-time only",
-    title: "Let’s analyze your plan and build the solution.",
-    text: "Everything is negotiable. Reach out now so we can analyze your plan and create a solution for your product or business.",
+    available: {
+      badge: "Open to new work",
+      title: "Ready for my next project.",
+      text: "I’m open to new roles and projects. Tell me about your product and let’s plan the testing together. Everything is negotiable.",
+      details: ["Full-time, part-time and contract work", "Mobile and web app testing, audits and business analysis"],
+      cta: "Let’s talk",
+      subject: "Project inquiry from your portfolio",
+    },
+    parttime: {
+      badge: "Open for projects part-time only",
+      title: "Let’s analyze your plan and build the solution.",
+      text: "Everything is negotiable. Reach out now so we can analyze your plan and create a solution for your product or business.",
+      details: ["Part-time and project-based work only", "Mobile and web app testing, audits and business analysis"],
+      cta: "Reach out now",
+      subject: "Project inquiry from your portfolio",
+    },
+    unavailable: {
+      badge: "Fully booked",
+      title: "Not taking new work right now.",
+      text: "I’m not available for new work at the moment, but you’re welcome to say hello. Send me a message and I’ll get back to you when my schedule opens up.",
+      details: ["Not available for new work at the moment", "You can still send me a message"],
+      cta: "Say hello",
+      subject: "Hello from your portfolio",
+    },
   },
 
   // ---------- Hero paragraph (under the big headline) ----------
@@ -42,7 +65,7 @@ export const DATA = {
   // ---------- Languages & apps: [name, icon key or badge text, short note, (languages only) level] ----------
   // Only list what you can talk about in an interview.
   // LEVELS: "Solid" = comfortable from my development days; "Familiar" = I understand it and have practiced it.
-  langs: [["HTML", "</>", "Page structure", "Solid"], ["CSS", "{ }", "Styling & layout", "Solid"], ["JavaScript", "JS", "Web behavior", "Solid"], ["PHP", "PHP", "Server-side scripts", "Solid"], ["SQL", "SQL", "Database queries", "Solid"], ["Bootstrap", "BS", "Responsive UI framework", "Solid"], ["AJAX", "AJAX", "Page updates without reload", "Solid"], ["Laravel", "LAR", "Set up for self-practice; backend of the product I test", "Familiar"]],
+  langs: [["HTML", "</>", "Page structure", "Solid"], ["CSS", "{ }", "Styling & layout", "Solid"], ["JavaScript", "JS", "Web behavior", "Solid"], ["PHP", "PHP", "Server-side scripts", "Solid"], ["SQL", "SQL", "Database queries", "Solid"], ["Bootstrap", "BS", "Responsive UI framework", "Solid"], ["AJAX", "AJAX", "Page updates without reload", "Solid"], ["Laravel", "LAR", "Set up for self-practice; backend of the product I test", "Familiar"], ["React", "RE", "Used to develop personal projects", "Familiar"]],
   apps: [["Postman", "send", "API testing"], ["BrowserStack", "devices", "Cross-device & browser testing"], ["monday.com", "board", "Task & bug tracking"], ["Google Services", "cloud", "Workspace & cloud tools"], ["Microsoft Services", "apps", "Office & collaboration tools"], ["Figma", "brush", "Design review & UI checks"]],
 
   // ---------- Toolbox cards: one card per key, one chip per item ----------
@@ -80,6 +103,36 @@ export const DATA = {
     ["TC-131", "Checkout after app is sent to background", "pass"],
     ["TC-140", "Search with special characters", "pass"],
   ],
+
+  // ---------- Sample artifacts (Samples section). All sample data, not from a real product ----------
+  samples: {
+    // Bug report
+    bug: {
+      id: "BUG-0001", area: "Cart", title: "Cart total does not update after removing an item",
+      severity: "Critical",
+      environment: "Staging · iOS",
+      osVersion: "iOS 17.5.1 · iPhone 14",
+      build: "1.8.2 (build 214)",
+      steps: "1. Add two items. 2. Open cart. 3. Remove one item.",
+      expected: "Total reflects the remaining item.",
+      actual: "Old total stays until the app is restarted. Reproduced 5/5.",
+      evidence: "Screen recording attached",
+    },
+    // Suggestion / enhancement (short but detailed)
+    enhancement: {
+      id: "ENH-0014", title: "Show delivery date on the product page", type: "Enhancement", priority: "Medium",
+      description: "Shoppers only see the delivery date at checkout, so some leave to compare other stores.",
+      suggestion: "Show an estimated delivery date under the price, based on the saved address.",
+      criteria: [
+        "In stock: the date shows under the price.",
+        "Address changed: the date updates without a reload.",
+        "Out of stock: no date; a “Notify me” option shows instead.",
+      ],
+      impact: "Fewer abandoned carts and fewer “when will it arrive?” questions.",
+    },
+    // Status bar shown at the bottom of the bug and enhancement samples: [label, color]. Order = order of the animation.
+    statuses: [["Scoping", "#7c3aed"], ["Move to Dev", "#0369a1"], ["Dev In Progress", "#2563eb"], ["Waiting for QA", "#b45309"], ["QA In Progress", "#c2410c"], ["Ready for Deployment", "#0f766e"], ["Approved for Deployment", "#4d7c0f"], ["Deployed", "#15803d"]],
+  },
 
   // ---------- Education card (under the experience timeline) ----------
   education: [{ school: "Holy Name University", degree: "Bachelor of Science in Information Technology (BSIT)", year: "2018" }],
