@@ -2,7 +2,7 @@
 
 # Marc Itable · QA Portfolio
 
-[![Version](https://img.shields.io/badge/version-1.1.0-c2410c)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.0-c2410c)](CHANGELOG.md)
 [![React](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)](https://vite.dev)
 [![Node](https://img.shields.io/badge/node-%E2%89%A5%2020.19-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
