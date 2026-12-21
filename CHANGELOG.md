@@ -4,6 +4,11 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the version numbers follow
 [Semantic Versioning](https://semver.org/): MAJOR.MINOR.PATCH.
 
+## [1.2.1] - 2026-12-17
+
+### Changed
+- Work status set to "Not available".
+
 ## [1.2.0] - 2026-12-16
 
 ### Added

@@ -14,7 +14,7 @@ export const DATA = {
   email: "marc.chris.noel.itable@gmail.com", // shown in the Contact section and used for every "email me" button
 
   // ---------- Availability pill in the top nav ----------
-  status: "parttime",                  // "available" (green) | "parttime" (orange) | "unavailable" (red)
+  status: "unavailable",                  // "available" (green) | "parttime" (orange) | "unavailable" (red)
 
   // ---------- Forms and chat (all optional) ----------
   bugEndpoint: "https://formspree.io/f/xkjbrvde",     // Formspree form that receives "Report a bug" messages
