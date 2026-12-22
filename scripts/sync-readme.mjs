@@ -12,12 +12,15 @@ let readme = readFileSync(readmePath, "utf-8");
 
 // "^19.3.1" -> "19" (the badges show the major version only)
 const major = range => String(range).replace(/^[^\d]*/, "").split(".")[0];
+const badgeValue = value => encodeURIComponent(value.replace(/-/g, "--").replace(/_/g, "__"));
 
 const before = readme;
 readme = readme
-  .replace(/badge\/version-[^-]+-/, "badge/version-" + pkg.version + "-")
+  .replace(/badge\/version-(?:--|[^-])+-/, "badge/version-" + badgeValue(pkg.version) + "-")
+  .replace(/badge\/node-(?:--|[^-])+-/, "badge/node-" + badgeValue(pkg.engines.node) + "-")
   .replace(/badge\/React-[^-]+-/, "badge/React-" + major(pkg.dependencies.react) + "-")
-  .replace(/badge\/Vite-[^-]+-/, "badge/Vite-" + major(pkg.devDependencies.vite) + "-");
+  .replace(/badge\/Vite-[^-]+-/, "badge/Vite-" + major(pkg.devDependencies.vite) + "-")
+  .replace(/badge\/Tailwind_CSS-[^-]+-/, "badge/Tailwind_CSS-" + major(pkg.dependencies.tailwindcss) + "-");
 
 if (readme !== before) writeFileSync(readmePath, readme);
-console.log("README badges: version " + pkg.version + ", React " + major(pkg.dependencies.react) + ", Vite " + major(pkg.devDependencies.vite));
+console.log("README badges: version " + pkg.version + ", Node " + pkg.engines.node + ", React " + major(pkg.dependencies.react) + ", Vite " + major(pkg.devDependencies.vite) + ", Tailwind CSS " + major(pkg.dependencies.tailwindcss));

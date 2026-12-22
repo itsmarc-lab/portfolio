@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { DATA } from "../../data.js";
 import { prefersReducedMotion } from "../../utils/motion.js";
 import Sec from "../Section.jsx";
+import { Card } from "@/components/ui/card";
 
 // Counts from 0 to `end` over 1.4 seconds once it scrolls into view, easing out at the end.
 function CountUp({ end, suffix }) {
@@ -36,7 +37,7 @@ function CountUp({ end, suffix }) {
 function Stat({ value, label }) {
   const m = /^(\d+)(.*)$/.exec(value);                       // split "50+" into 50 and "+"
   return (
-    <div className="card stat">
+    <Card className="card stat">
       <b>
         {m ? (
           <>
@@ -47,7 +48,7 @@ function Stat({ value, label }) {
         ) : value}
       </b>
       <span>{label}</span>
-    </div>
+    </Card>
   );
 }
 

@@ -4,6 +4,32 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the version numbers follow
 [Semantic Versioning](https://semver.org/): MAJOR.MINOR.PATCH.
 
+## [2.0.0] - 2026-12-22
+
+### Added
+- shadcn Lyra-based components, Inter typography, Lucide icons, and an Amber default theme with additional accessibility accent choices.
+- Animated success checks for contact and bug report submissions, respecting reduced-motion settings.
+- Sequential number animation in the How I test section, with reduced-motion support.
+- Copy icon on the email button.
+
+### Changed
+- Updated cards, buttons, footer, dialogs, and section labels to match the square-cornered theme.
+- **Form configuration migration:** replaced Formspree with separate W3Forms contact and bug report forms, sent through a Cloudflare Worker. Configure `W3FORMS_CONTACT_KEY` and `W3FORMS_BUG_KEY` as Worker secrets and set up W3Forms reply-to; see the README.
+- Ordered the first three notification fields and retained the unnumbered email field for W3Forms reply-to.
+- Refined contact and bug report form wording, layout, validation, and confirmation states.
+- Removed the mobile-app language note from Languages & tools.
+- Share submission date formatting between forms and calculate it only when sending.
+- Updated the portfolio chat's answers, suggested questions, and styling to reflect the current site.
+- Hid the header work-status pill on phones while keeping the full status in the bottom dialog.
+- Standardized buttons to medium on desktop and small on phones, retaining the original hero button and skill-level badge sizes.
+- Refreshed the README and package-version badges for the current portfolio.
+
+### Fixed
+- Keep the bug report dialog open and show a friendly error when submission fails.
+- Keep the accessibility panel and header controls usable on narrow screens at larger text sizes.
+- Restore copy-email feedback on mobile browsers and show an error when copying is blocked.
+- Keep W3Forms keys out of browser assets and restrict form submissions with server-side validation and rate limiting.
+
 ## [1.2.1] - 2026-12-17
 
 ### Changed

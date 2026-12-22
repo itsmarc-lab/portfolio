@@ -16,11 +16,7 @@ export const DATA = {
   // ---------- Availability pill in the top nav ----------
   status: "unavailable",                  // "available" (green) | "parttime" (orange) | "unavailable" (red)
 
-  // ---------- Forms and chat (all optional) ----------
-  bugEndpoint: "https://formspree.io/f/xkjbrvde",     // Formspree form that receives "Report a bug" messages
-  bugKey: "",                                         // only for Web3Forms (Formspree does not need it)
-  contactEndpoint: "https://formspree.io/f/xrpkqyen", // Formspree form that receives the contact form messages
-  contactKey: "",                                     // only for Web3Forms
+  // ---------- Optional chat endpoint ----------
   chatEndpoint: "",                    // "Ask my portfolio" AI: leave empty to use built-in answers, or set to "/api/chat" after you deploy the serverless function (see README)
 
   // ---------- Pop-up shown once when a visitor reaches the bottom of the page ----------

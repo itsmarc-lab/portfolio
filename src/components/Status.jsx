@@ -12,7 +12,6 @@ export default function Status() {
     // The class st-<key> colors the dot (see index.css section 6).
     <span className={"status st-" + key}>
       <i className="dot" aria-hidden="true" />
-      {/* On phones CSS hides this text visually but screen readers still read it. */}
       <span className="t">{STATUS[key]}</span>
     </span>
   );

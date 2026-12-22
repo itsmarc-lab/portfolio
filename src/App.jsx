@@ -50,6 +50,9 @@ export default function App() {
     root.setAttribute("data-links", s.links ? "underline" : "off");    // underline all links
     root.setAttribute("data-motion", s.motion ? "reduce" : "off");     // reduce motion
     document.getElementById("root").style.zoom = s.size / 100;         // text size: scales the whole page
+    // Viewport height inside the zoomed root needs compensating to fit the visible screen.
+    root.style.setProperty("--a11y-viewport-height", `${10000 / s.size}vh`);
+    root.style.setProperty("--a11y-viewport-dynamic-height", `${10000 / s.size}dvh`);
     try { localStorage.setItem("a11y", JSON.stringify(s)); } catch (e) {}   // remember for next visit
   }, [s]);
 

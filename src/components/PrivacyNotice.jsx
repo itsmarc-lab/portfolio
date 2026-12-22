@@ -35,14 +35,17 @@ export default function PrivacyNotice({ start = "top" }) {
 
       {/* Dark backdrop (click it to close) + the dialog */}
       <div className={"modal" + (open ? " open" : "")} onClick={e => e.target === e.currentTarget && close()}>
-        <div className="dlg wide" ref={dlg} role="dialog" aria-modal="true" aria-labelledby={uid + "-t"}>
+        <div className="dlg wide privacy-dlg" ref={dlg} role="dialog" aria-modal="true" aria-labelledby={uid + "-t"}>
           <button className="iconbtn x" aria-label="Close" onClick={close}><Icon d={ICONS.close} /></button>
 
           <span className="badge warn"><Icon d={ICONS.warning} />Warning</span>
           <h2 id={uid + "-t"}>Data privacy notice</h2>
 
           {/* 1. The short warning */}
-          <p className="alertbox">The information on this site is shared for <b>recognition and identification purposes only</b>. Misusing it may be punishable under Philippine law.</p>
+          <div className="alertbox">
+            <Icon d={ICONS.warning} />
+            <p>The information on this site is shared for <b>recognition and identification purposes only</b>. Misusing it may be punishable under Philippine law.</p>
+          </div>
 
           {/* 2. My data */}
           <h3>My data on this site</h3>
@@ -57,7 +60,7 @@ export default function PrivacyNotice({ start = "top" }) {
           <h3 data-pv="client">Your data (visitors and clients)</h3>
           <dl>
             <dt>Contact form</dt>
-            <dd>Your name, email address and message, plus the date, time and page it was sent from. Used only to reply to you.</dd>
+            <dd>Your name, email address and message, plus the date and time it was sent. Used only to reply to you.</dd>
             <dt>Bug report form</dt>
             <dd>The title and description you write, the date and time (with time zone), the page address, and your email if you choose to add it. Used only to look into the problem.</dd>
             <dt>“Ask my portfolio” chat</dt>
@@ -65,7 +68,7 @@ export default function PrivacyNotice({ start = "top" }) {
             <dt>Saved on your device only</dt>
             <dd>Your accessibility choices (text size, colors, contrast, font, links, motion) are kept in your browser so they are remembered next time. A small note that the pop-up was shown is kept for your current visit only. Neither is sent to me.</dd>
             <dt>Who handles it</dt>
-            <dd>Form messages pass through Formspree, the form service this site uses. Like most websites, the web host may also log basic technical data such as your IP address.</dd>
+            <dd>Form messages pass through W3Forms, the form service this site uses. Like most websites, the web host may also log basic technical data such as your IP address.</dd>
             <dt>Your choices</dt>
             <dd>To have your message deleted or corrected, email <a href={"mailto:" + DATA.email}>{DATA.email}</a>. The Data Privacy Act also gives you rights over your personal data.</dd>
           </dl>

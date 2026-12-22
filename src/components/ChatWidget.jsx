@@ -1,5 +1,5 @@
 /* =====================================================================
-   ChatWidget.jsx: the "Ask my portfolio" chat (round button, bottom-right).
+   ChatWidget.jsx: the "Ask my portfolio" chat (button at bottom-right).
    Answers come from chatAnswers.js. If DATA.chatEndpoint is set, the question
    is sent there first (your AI function) and the built-in answer is the fallback.
    The reply shows typing dots for a moment, then appears word by word.
@@ -18,7 +18,7 @@ export default function ChatWidget() {
   const [busy, setBusy] = useState(false);       // true while an answer is being prepared or typed
   const [typing, setTyping] = useState(false);   // true while the three "typing" dots show
   const [said, setSaid] = useState("");          // finished answer, read out once by screen readers
-  const [msgs, setMsgs] = useState([{ r: "bot", t: "Hi! Ask me about " + DATA.name.split(" ")[0] + "’s experience, skills, tools, education or availability." }]);
+  const [msgs, setMsgs] = useState([{ r: "bot", t: "Hi! Ask me about " + DATA.name.split(" ")[0] + "’s experience, testing process, samples, tools or availability." }]);
   const list = useRef(null);                     // the scrolling message list
 
   // Keep the newest message in view.

@@ -48,7 +48,7 @@ export default function A11yPanel({ open, s, setS, theme, setTheme, onClose }) {
 
       {/* Accent color swatches (palettes are defined in index.css section 7) */}
       <p className="a11y-lbl" id="l-acc">Accent color</p>
-      <div className="seg" role="group" aria-labelledby="l-acc">
+      <div className="seg swatches" role="group" aria-labelledby="l-acc">
         {ACCENTS.map(([id, name, color]) => (
           <button key={id} className="swatch" style={{ background: color }} aria-label={name} aria-pressed={s.accent === id} onClick={() => update({ accent: id })} />
         ))}

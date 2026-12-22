@@ -3,15 +3,21 @@
    (accent colors, default accessibility settings, status labels).
    ===================================================================== */
 
-// Accent colors offered in the accessibility panel: [id, label, swatch color].
-// The id must match a [data-accent="..."] block in index.css (orange is the base color).
-export const ACCENTS = [["teal", "Teal", "#14b8a6"], ["indigo", "Indigo", "#6366f1"], ["orange", "Orange", "#f97316"], ["emerald", "Emerald", "#10b981"]];
+// shadcn accent choices. IDs match the [data-accent="..."] blocks in index.css.
+export const ACCENTS = [
+  ["amber", "Amber", "#d97706"],
+  ["red", "Red", "#dc2626"],
+  ["orange", "Orange", "#ea580c"],
+  ["green", "Green", "#16a34a"],
+  ["blue", "Blue", "#2563eb"],
+  ["violet", "Violet", "#7c3aed"],
+];
 
 // Text sizes (percent) offered in the accessibility panel.
 export const TEXT_SIZES = [100, 115, 130];
 
 // What a first-time visitor gets (and what "Reset to defaults" restores).
-export const DEFAULTS = { accent: "orange", size: 100, contrast: false, font: false, links: false, motion: false };
+export const DEFAULTS = { accent: "amber", size: 100, contrast: false, font: false, links: false, motion: false };
 
 // Text shown next to the colored availability dot (keys match DATA.status).
 export const STATUS = { available: "Available for work", parttime: "Available for part-time", unavailable: "Not available for work" };

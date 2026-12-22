@@ -9,6 +9,7 @@
    ===================================================================== */
 import { DATA } from "../../data.js";
 import Sec from "../Section.jsx";
+import { Card } from "@/components/ui/card";
 
 const DOT_STEP = 0.75;   // seconds between one dot and the next
 
@@ -21,17 +22,17 @@ export default function Experience() {
           // i = 0 is the newest job at the top, so its dot appears last
           <li key={job.title + job.co} style={{ "--d": (n - 1 - i) * DOT_STEP + "s" }}>
             <h3>{job.title} · {job.co}</h3>
-            {job.when && <time className="when mono">{job.when}</time>}   {/* date pill, hidden if `when` is empty */}
+            {job.when && <time className="when">{job.when}</time>}   {/* date label, hidden if `when` is empty */}
             <ul>{job.pts.map(point => <li key={point}>{point}</li>)}</ul>
           </li>
         ))}
       </ol>
-      <div className="card edu">
+      <Card className="card edu">
         <h3>Education</h3>
         {DATA.education.map(e => (
           <p key={e.school}><b>{e.degree}</b><br />{e.school} · <time className="mono">{e.year}</time></p>
         ))}
-      </div>
+      </Card>
     </Sec>
   );
 }
