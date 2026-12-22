@@ -4,6 +4,11 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the version numbers follow
 [Semantic Versioning](https://semver.org/): MAJOR.MINOR.PATCH.
 
+## [2.0.1] - 2026-12-22
+
+### Fixed
+- Match the Wrangler Worker name to the Cloudflare project to fix deployment configuration.
+
 ## [2.0.0] - 2026-12-22
 
 ### Added

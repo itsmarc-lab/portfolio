@@ -2,7 +2,7 @@
 
 # Marc Itable · QA Portfolio
 
-[![Version](https://img.shields.io/badge/version-2.0.0-3346c9?style=flat-square)](https://github.com/itsmarc-lab/portfolio/releases)
+[![Version](https://img.shields.io/badge/version-2.0.1-3346c9?style=flat-square)](https://github.com/itsmarc-lab/portfolio/releases)
 [![Node.js](https://img.shields.io/badge/node-%5E20.19.0%20%7C%7C%20%3E%3D22.12.0-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
@@ -84,7 +84,7 @@ An optional endpoint can be configured with `chatEndpoint` in [`src/data.js`](sr
 
 ## Deployment
 
-The included [`wrangler.jsonc`](wrangler.jsonc) publishes the built static assets and form Worker to Cloudflare. Configure the two W3Forms Worker secrets before deploying; the deploy will fail if they are missing. Verify that the rate-limit `namespace_id` is unique within your Cloudflare account. The rate limit is approximate, per Cloudflare location, and shared IPs can be limited together; W3Forms may also apply its own upstream IP limit.
+The included [`wrangler.jsonc`](wrangler.jsonc) publishes the built static assets and form Worker to Cloudflare. Its `name` must match the Worker name in the Cloudflare dashboard. Configure the two W3Forms Worker secrets before deploying; the deploy will fail if they are missing. Verify that the rate-limit `namespace_id` is unique within your Cloudflare account. The rate limit is approximate, per Cloudflare location, and shared IPs can be limited together; W3Forms may also apply its own upstream IP limit.
 
 | Setting | Value |
 |---|---|
