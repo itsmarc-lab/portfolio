@@ -5,7 +5,7 @@
    ===================================================================== */
 import { useEffect, useRef } from "react";
 
-export default function useReveal() {
+export default function useReveal(threshold = 0.12) {
   const ref = useRef(null);                                  // points at the section's DOM element
   useEffect(() => {
     const el = ref.current;
@@ -14,9 +14,9 @@ export default function useReveal() {
     if (!("IntersectionObserver" in window)) { el.classList.add("in"); return; }
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { el.classList.add("in"); io.disconnect(); }   // animate once, then stop watching
-    }, { threshold: 0.12 });                                 // trigger when 12% of the section is visible
+    }, { threshold });
     io.observe(el);
     return () => io.disconnect();                            // clean up when the component unmounts
-  }, []);
+  }, [threshold]);
   return ref;
 }

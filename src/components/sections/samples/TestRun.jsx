@@ -78,7 +78,7 @@ export default function TestRun() {
       {summary && <p className="summary">{summary}</p>}
       {/* Announces progress to screen-reader users (invisible on screen) */}
       <div className="sr" aria-live="polite">{running ? "Running tests" : summary ? "Run finished. " + summary : ""}</div>
-      <div className="cta"><button className="btn p" onClick={run} disabled={running}>{running ? "Running…" : "▶ Run suite"}</button></div>
+      <div className="cta"><button className="btn p action-lg mobile-up" onClick={run} disabled={running}>{running ? "Running…" : "▶ Run suite"}</button></div>
     </div>
   );
 }

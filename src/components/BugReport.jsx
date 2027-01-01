@@ -69,7 +69,7 @@ export default function BugReport({ email }) {
 
       {/* Dark backdrop (click it to close) + the dialog itself */}
       <div className={"modal" + (open ? " open" : "")} onClick={e => e.target === e.currentTarget && close()}>
-        <div className="dlg sm" ref={dlg} role="dialog" aria-modal="true" aria-labelledby="bug-h">
+        <div className="dlg sm bug-dlg" ref={dlg} role="dialog" aria-modal="true" aria-labelledby="bug-h">
           <button className="iconbtn x" aria-label="Close" onClick={close}>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={CLOSE_ICON} /></svg>
           </button>
@@ -84,7 +84,7 @@ export default function BugReport({ email }) {
             // The form
             <>
               <p>Even testers ship bugs. Tell me what went wrong and I’ll track it down.</p>
-              <label className="f" htmlFor="bg-t">What’s the bug, in one line? <span aria-hidden="true">*</span></label>
+              <label className="f" htmlFor="bg-t">What’s the bug? <span aria-hidden="true">*</span></label>
               <input id="bg-t" type="text" maxLength={100} required aria-required="true" aria-invalid={touched && !okT} aria-describedby="bg-te" placeholder="e.g. The menu button doesn’t open on my phone" value={f.title} onChange={e => setF({ ...f, title: e.target.value })} />
               {touched && !okT && <p className="err" id="bg-te" role="alert">Please enter at least 3 characters for the title.</p>}
 
@@ -101,7 +101,7 @@ export default function BugReport({ email }) {
 
               {st === "error" && <p className="err" role="alert">Your report couldn’t be sent. Please try again or email <a href={"mailto:" + email}>{email}</a>.</p>}
               {st === "unconfigured" && <p className="err" role="alert">The report form is temporarily unavailable. Please email <a href={"mailto:" + email}>{email}</a> instead.</p>}
-              <button className="btn p" onClick={submit} disabled={st === "sending"}>{st === "sending" ? "Sending…" : "Send my bug report"}</button>
+              <button className="btn p action-lg mobile-up" onClick={submit} disabled={st === "sending"}>{st === "sending" ? "Sending…" : "Send my bug report"}</button>
             </>
           )}
         </div>

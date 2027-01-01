@@ -61,7 +61,7 @@ export default function App() {
     <>
       <Header theme={theme} setTheme={setTheme} s={s} setS={setS} />
       <main id="main">{/* "Skip to content" in index.html jumps here */}
-        <Hero /><Glance /><Skills /><Stack /><Work /><Process /><Samples /><Experience /><Contact />
+        <Hero reduceMotion={s.motion} /><Glance reduceMotion={s.motion} /><Skills reduceMotion={s.motion} /><Stack reduceMotion={s.motion} /><Work reduceMotion={s.motion} highContrast={s.contrast} /><Process /><Samples /><Experience /><Contact />
       </main>
       <Footer />
       <BackToTop />

@@ -80,7 +80,7 @@ export default function Contact() {
               <a className="mb-addr" href={"mailto:" + DATA.email} target="_top">{DATA.email}</a>
             </div>
           </div>
-          <div className="cta" style={{ marginTop: 8 }}>
+          <div className="cta contact-actions" style={{ marginTop: 8 }}>
             <button className={"btn copy-email" + (copied ? " copied" : "")} onClick={copy} aria-busy={copyStatus === "copying"}>
               <Copy aria-hidden="true" />
               <span key={"label-" + copySequence} className="copy-label">{copied ? "Copied" : "Copy email"}</span>

@@ -4,6 +4,24 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the version numbers follow
 [Semantic Versioning](https://semver.org/): MAJOR.MINOR.PATCH.
 
+## [2.1.0] - 2027-01-01
+
+### Added
+- Motion for React reveals for the hero, At a Glance, Toolbox, Languages & Tools, and Work Highlights, respecting reduced-motion settings.
+- Card, tag, and row hover feedback, a Work Highlights spotlight, and a pulsing current-role indicator.
+- Mail icon on the contact form's send button.
+
+### Changed
+- Aligned content across At a Glance and Work Highlights card rows.
+- Removed section-title icon backgrounds, enlarged the icons, and aligned the contact icon with the first line on mobile.
+- Increased selected action, contact, and availability-dialog button sizes for desktop and mobile layouts.
+- Simplified availability-dialog copy and removed the repeated detail lists.
+- Marked ongoing work highlights with a `current` data field; disabled sibling dimming in high-contrast mode.
+
+### Fixed
+- Increased bug-report field font size to avoid automatic mobile focus zoom.
+- Removed rounded corners from the bug-report dialog on mobile.
+
 ## [2.0.1] - 2026-12-22
 
 ### Fixed

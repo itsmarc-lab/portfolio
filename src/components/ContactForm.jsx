@@ -4,7 +4,7 @@
    - "Send message" posts to W3Forms; configure Reply-To in the form dashboard.
    ===================================================================== */
 import { useState } from "react";
-import { CircleCheck } from "lucide-react";
+import { CircleCheck, Mail } from "lucide-react";
 import PrivacyNotice from "./PrivacyNotice.jsx";
 import { FormUnavailableError, submitW3Form } from "../utils/w3forms.js";
 import { formDate } from "../utils/formDate.js";
@@ -70,7 +70,7 @@ export default function ContactForm({ email }) {
           {/* Honeypot: invisible to people (moved off-screen, skipped by Tab); bots fill it in and get ignored. */}
           <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }} value={f.hp} onChange={e => setF({ ...f, hp: e.target.value })} />
 
-          <button className="btn p" onClick={send} disabled={st === "sending"}>{st === "sending" ? "Sending…" : "Send message"}</button>
+          <button className="btn p action-lg mobile-up with-icon" onClick={send} disabled={st === "sending"}><Mail aria-hidden="true" />{st === "sending" ? "Sending…" : "Send message"}</button>
           {st === "error" && <p className="err" role="alert">Oops, that didn’t go through. Please try again, or email {email}.</p>}
           {st === "unconfigured" && <p className="err" role="alert">This form is temporarily unavailable. Please email {email} instead.</p>}
           {/* The note, plus the warning icon that opens the data privacy notice (only when tapped) */}

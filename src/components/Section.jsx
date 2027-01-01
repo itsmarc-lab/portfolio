@@ -4,6 +4,7 @@
    - Sec:     heading (+ flat icon) + subtitle + scroll-in animation + arrow.
    ===================================================================== */
 import { NAV } from "../data.js";
+import { motion } from "motion/react";
 import { Icon, ICONS } from "../utils/icons.jsx";
 import useReveal from "../hooks/useReveal.js";
 
@@ -18,19 +19,23 @@ export function NextBtn({ id }) {
 }
 
 // ic = key of the heading icon in ICONS; children = the section's content.
-export default function Sec({ id, ic, title, sub, children }) {
-  const ref = useReveal();                                // fades the section in when scrolled into view
+export default function Sec({ id, ic, title, sub, children, animation }) {
+  const ref = useReveal(animation?.revealThreshold);       // fades the section in when scrolled into view
+  const Section = animation ? motion.section : "section";
+  const Heading = animation ? motion.h2 : "h2";
+  const Subtitle = animation ? motion.p : "p";
+  const HeadingIcon = animation?.icon ? motion.span : "span";
   return (
-    <section id={id} className="reveal" ref={ref} aria-labelledby={id + "-h"}>
+    <Section id={id} className="reveal" ref={ref} aria-labelledby={id + "-h"} {...animation?.section}>
       <div className="wrap">
-        <h2 id={id + "-h"}>
-          {ic && <span className="h-ic" aria-hidden="true"><Icon d={ICONS[ic]} /></span>}
+        <Heading id={id + "-h"} {...animation?.heading}>
+          {ic && <HeadingIcon className="h-ic" aria-hidden="true" {...animation?.icon}><Icon d={ICONS[ic]} /></HeadingIcon>}
           {title}
-        </h2>
-        <p className="sub">{sub}</p>
+        </Heading>
+        <Subtitle className="sub" {...animation?.subtitle}>{sub}</Subtitle>
         {children}
-        <NextBtn id={id} />
+        {animation ? <motion.div {...animation.next}><NextBtn id={id} /></motion.div> : <NextBtn id={id} />}
       </div>
-    </section>
+    </Section>
   );
 }

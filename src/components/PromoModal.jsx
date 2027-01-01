@@ -55,12 +55,10 @@ export default function PromoModal() {
         <span className="badge">{P.badge}</span>
         <h2 id="pm-t">{P.title}</h2>
         <p id="pm-d">{P.text}</p>
-        <ul className="plain details">{P.details.map(d => <li key={d}>{d}</li>)}</ul>
-
         <div className="cta" style={{ marginTop: 0 }}>
           {/* Opens the visitor's email app with a ready subject line */}
-          <a className="btn p" href={"mailto:" + DATA.email + "?subject=" + encodeURIComponent(P.subject)} target="_top" rel="noopener noreferrer" onClick={close}>{P.cta}</a>
-          <button className="btn" onClick={close}>Maybe later</button>
+          <a className="btn p action-lg" href={"mailto:" + DATA.email + "?subject=" + encodeURIComponent(P.subject)} target="_top" rel="noopener noreferrer" onClick={close}>{P.cta}</a>
+          <button className="btn action-lg" onClick={close}>Maybe later</button>
         </div>
       </div>
     </div>

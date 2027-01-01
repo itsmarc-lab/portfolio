@@ -2,12 +2,13 @@
 
 # Marc Itable · QA Portfolio
 
-[![Version](https://img.shields.io/badge/version-2.0.1-3346c9?style=flat-square)](https://github.com/itsmarc-lab/portfolio/releases)
+[![Version](https://img.shields.io/badge/version-2.1.0-3346c9?style=flat-square)](https://github.com/itsmarc-lab/portfolio/releases)
 [![Node.js](https://img.shields.io/badge/node-%5E20.19.0%20%7C%7C%20%3E%3D22.12.0-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-JavaScript-000000?style=flat-square&logo=shadcnui&logoColor=white)](https://ui.shadcn.com/)
+[![Motion](https://img.shields.io/badge/Motion-15-000000?style=flat-square)](https://motion.dev/)
 
 A responsive QA portfolio showcasing mobile and web testing experience, work samples, and contact options.
 
@@ -17,9 +18,11 @@ A responsive QA portfolio showcasing mobile and web testing experience, work sam
 
 - **Portfolio:** skills, languages and tools, work highlights, testing process, experience, and education.
 - **Sample artifacts:** an illustrative bug report, enhancement suggestion, delivery-status animations, and interactive sample test run. These use sample data, not a real product.
-- **Design:** shadcn/ui Lyra style, neutral surfaces, Amber accent by default, Inter, Lucide icons, and square-cornered components.
+- **Design:** shadcn/ui Lyra style, neutral surfaces, Amber accent by default, Inter, mixed Lucide and Material Design icons, and square-cornered components.
+- **Motion:** staggered hero, At a Glance, Toolbox, Languages & Tools, and Work Highlights reveals, with animated counts, panel rows, and a current-role indicator. Reduced motion follows both device and accessibility settings.
+- **Responsive interactions:** aligned card content, larger action buttons, and subtle hover feedback on supported devices. Work Highlights sibling dimming is disabled in high-contrast mode.
 - **Accessibility:** light and dark modes; six accent colors; text size, contrast, readable font, link underline, and reduced-motion settings. Accessibility preferences are saved in the browser; color mode starts from the system preference.
-- **Contact and reporting:** separate W3Forms contact and bug report forms, validation, animated success confirmations, and a copy-email button with mobile fallback.
+- **Contact and reporting:** separate W3Forms contact and bug report forms, validation, animated success confirmations, a mail icon on the send button, and a copy-email button with mobile fallback. Mobile bug-report fields use a minimum 16px font to avoid automatic focus zoom.
 - **Ask my portfolio:** suggested questions and built-in answers based on portfolio content, with an optional chat endpoint.
 - **Other details:** data privacy notice, availability-aware end-of-page message, responsive navigation, and Cloudflare security headers.
 
@@ -63,6 +66,8 @@ tests/            Node.js tests
 ## Configuration
 
 Site content (text, links, skills, jobs, availability, and end-of-page messages) lives in [`src/data.js`](src/data.js). Accessibility defaults and accent choices live in [`src/config.js`](src/config.js); theme styles are in [`src/index.css`](src/index.css). The shadcn/ui configuration is in [`components.json`](components.json).
+
+Set `current: true` on a work-highlight project in [`src/data.js`](src/data.js) to display its current-role label and indicator.
 
 ### Contact and bug report forms
 

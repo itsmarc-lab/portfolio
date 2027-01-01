@@ -26,16 +26,14 @@ export const DATA = {
     available: {
       badge: "Open to new work",
       title: "Ready for my next project.",
-      text: "I’m open to new roles and projects. Tell me about your product and let’s plan the testing together. Everything is negotiable.",
-      details: ["Full-time, part-time and contract work", "Mobile and web app testing, audits and business analysis"],
+      text: "I’m open to new roles and projects. Tell me about your product and let’s plan the testing together.",
       cta: "Let’s talk",
       subject: "Project inquiry from your portfolio",
     },
     parttime: {
       badge: "Open for projects part-time only",
       title: "Let’s analyze your plan and build the solution.",
-      text: "Everything is negotiable. Reach out now so we can analyze your plan and create a solution for your product or business.",
-      details: ["Part-time and project-based work only", "Mobile and web app testing, audits and business analysis"],
+      text: "Reach out now so we can analyze your plan and create a solution for your product or business. Part-time and project-based work only",
       cta: "Reach out now",
       subject: "Project inquiry from your portfolio",
     },
@@ -43,7 +41,6 @@ export const DATA = {
       badge: "Fully booked",
       title: "Not taking new work right now.",
       text: "I’m not available for new work at the moment, but you’re welcome to say hello. Send me a message and I’ll get back to you when my schedule opens up.",
-      details: ["Not available for new work at the moment", "You can still send me a message"],
       cta: "Say hello",
       subject: "Hello from your portfolio",
     },
@@ -74,9 +71,9 @@ export const DATA = {
     "AI-Assisted Testing": ["Brainstorming test scenarios", "Drafting test cases", "Edge-case discovery", "Polishing bug reports", "Human-verified results"],
   },
 
-  // ---------- Work highlights cards ----------
+  // ---------- Work highlights cards (current: true marks an ongoing role) ----------
   projects: [
-    { title: "E-commerce Mobile App", role: "Mobile App Tester · Current", problem: "A shopping app has to work on every screen, in every state, for every kind of shopper.", did: "Functional testing of core shopping flows, detailed bug reports, enhancement solutions, and audits of the app.", result: "Developers get reproducible reports and practical fixes, not vague complaints.", stack: ["Functional", "Bug reports", "Audit"] },
+    { title: "E-commerce Mobile App", role: "Mobile App Tester", current: true, problem: "A shopping app has to work on every screen, in every state, for every kind of shopper.", did: "Functional testing of core shopping flows, detailed bug reports, enhancement solutions, and audits of the app.", result: "Developers get reproducible reports and practical fixes, not vague complaints.", stack: ["Functional", "Bug reports", "Audit"] },
     { title: "Web-Based Logical Surveys", role: "Survey QA", problem: "Surveys with branching logic can send respondents down the wrong path or break.", did: "Tested question logic, skip patterns and flows end to end on web-based surveys.", result: "Logic errors caught before respondents saw them.", stack: ["Logic testing", "End-to-end", "Flow checks"] },
     { title: "Digitizing Manual Processes", role: "Internship · Web Development", problem: "Manual, paper-style processes were slow and error-prone.", did: "Developed simple web apps to digitize those processes.", result: "Hands-on understanding of how software is built, and where it breaks.", stack: ["Web apps", "Digitization"] },
   ],

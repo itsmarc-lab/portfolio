@@ -81,7 +81,7 @@ export default function PrivacyNotice({ start = "top" }) {
           </ul>
 
           <p className="fine">This is a general notice, not legal advice. Learn more at the <a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission<span className="sr"> (opens in a new tab)</span></a>.</p>
-          <button className="btn p" onClick={close}>I understand</button>
+          <button className="btn p action-lg mobile-up" onClick={close}>I understand</button>
         </div>
       </div>
     </>
